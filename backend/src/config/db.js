@@ -20,6 +20,12 @@ const sequelize = new Sequelize(
     host: process.env.DB_HOST,
     dialect: 'postgres',    // Khai báo là dùng Postgres
     logging: false,         // Tắt bớt log SQL cho đỡ rối mắt
+    dialectOptions: {
+      ssl: {
+        require: true,
+        rejectUnauthorized: false // Giúp vượt qua lỗi chứng chỉ trên Render
+      }
+    }
   }
 );
 
